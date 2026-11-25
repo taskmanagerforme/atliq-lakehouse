@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source azure.env
 SUB=$(az account show --query id -o tsv)
+: "${DBX_WS:?add DBX_WS, DBX_CLUSTER_ID and DBX_JOB_ID to azure.env (see README, Run it)}" "${DBX_CLUSTER_ID:?}" "${DBX_JOB_ID:?}"
 KEY=$(az storage account keys list -g "$RG" -n "$ST" --query "[0].value" -o tsv)
 API="https://management.azure.com/subscriptions/$SUB/resourceGroups/$RG/providers/Microsoft.DataFactory/factories/$ADF"
 
@@ -20,7 +21,11 @@ if [ "${1:-}" != "run" ]; then
   PW=$(grep '^AZ_SQL_PASSWORD=' python/.env | cut -d= -f2-)
   az deployment group create -g "$RG" -n adf-atliq --template-file adf/arm_template.json -o none \
      --parameters factoryName="$ADF" sqlServer="$SQL" sqlDb="$DB" sqlUser=atliq_admin \
-                  storageAccount="$ST" sqlPassword="$PW"
+                  storageAccount="$ST" sqlPassword="$PW" \
+                  databricksWorkspace="$DBX_WS" databricksClusterId="$DBX_CLUSTER_ID" databricksJobId="$DBX_JOB_ID"
+  # The trigger is deployed stopped. Start it when the first manual run is green:
+  #   az datafactory trigger start -g "$RG" --factory-name "$ADF" -n tr_nightly_0030
+  # (and stop it before re-deploying: a running trigger cannot be updated)
 fi
 
 echo "== run pl_nightly_ingest"

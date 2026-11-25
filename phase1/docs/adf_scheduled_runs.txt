@@ -1,0 +1,12 @@
+pl_nightly_ingest on Azure, every run from 17 to 25 Nov 2026 (exported from the ADF run history; times IST)
+
+start             started by       status       min activities orders  items  pays  run id
+2026-11-17 23:28  Manual           Succeeded   15.2   23/23        25     47    20  0d1ab8f9-49d6-4204-be2b-b5497e04bc8f
+2026-11-18 00:30  tr_nightly_0030  Succeeded   26.9   23/23         0      0     0  18f0b267-05a7-4b4a-9a1a-6f736395f5ea
+2026-11-19 00:30  tr_nightly_0030  Succeeded   15.3   23/23         0      0     0  3a977a4c-5054-4d0b-92d9-c25546ccc937
+2026-11-20 00:30  tr_nightly_0030  Succeeded   15.8   23/23         0      0     0  5f43e421-499e-472c-9915-7733cf5a2bb1
+2026-11-21 00:30  tr_nightly_0030  Succeeded   18.2   23/23         0      0     0  3c2f8a29-86e1-4658-86af-259164f404b6
+2026-11-22 00:30  tr_nightly_0030  Succeeded   15.0   23/23         0      0     0  0d200b24-5574-4bcc-b987-35330b902215
+2026-11-23 00:30  tr_nightly_0030  Succeeded   14.9   23/23         0      0     0  b9e83d7d-cc36-4ea8-b50c-c91013f16bba
+2026-11-24 00:30  tr_nightly_0030  Succeeded   17.1   23/23         0      0     0  16983d96-4912-480f-849e-ce6cfdde3e2f
+2026-11-25 00:30  tr_nightly_0030  Succeeded   14.9   23/23         0      0     0  893cadd8-c6d6-41ea-b811-d8687a5a1513

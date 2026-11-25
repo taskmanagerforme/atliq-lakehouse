@@ -13,5 +13,5 @@ models:
       +materialized: view
     gold:
       +materialized: table
-# Note: on Databricks Free Edition there is no ADLS external location, so Gold is written as
-# UC managed tables in atliq.<target.schema> (gold in prod, ci in CI) instead of +location_root.
+# Note: Gold is written as UC managed tables in atliq.<target.schema> (gold in prod, ci in CI).
+# The catalog's managed location is in ADLS (uc/atliq), so +location_root is not needed.

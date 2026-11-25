@@ -24,7 +24,7 @@ run_date = dbutils.widgets.get("run_date")
 RUN_TS = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 CATALOG = "atliq"
-BRONZE = f"/Volumes/{CATALOG}/raw/landing/bronze"
+BRONZE = "abfss://lakehouse@atliqlakef038d5.dfs.core.windows.net/bronze"
 S = f"{CATALOG}.silver"
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {S}")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.gold")

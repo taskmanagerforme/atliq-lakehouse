@@ -1,5 +1,5 @@
 """Export the 5 Gold tables from Databricks to Parquet for upload into a Fabric Lakehouse.
-Free Edition cannot expose Gold on ADLS for a OneLake shortcut, so we copy the (small) tables.
+The tables are small, so they are copied rather than exposed through a OneLake shortcut.
 Run:  uv run tools/export_gold.py      -> upload/fabric/<table>.parquet
 """
 import os
